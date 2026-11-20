@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     // Example code for sending email (commented out)
     /*
     const emailData = {
-      to: "shuaibkarim302@gmail.com",
+      to: "fereshteshahi@outlook.com",
       from: "your-verified-sender@example.com",
       subject: `New message from ${name}`,
       text: `

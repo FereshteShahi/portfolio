@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { useToast } from "@/hooks/use-toast"
-import { Download, Send, Linkedin, ExternalLink, Mail, Phone, MapPin, Menu, X, Github } from "lucide-react"
+import { Send, Linkedin, ExternalLink, Mail, Phone, MapPin, Menu, X, Github } from "lucide-react"
 
 export default function Home() {
   const { toast } = useToast()
@@ -112,12 +112,6 @@ export default function Home() {
             >
               Kontakt
             </button>
-            <Button asChild size="sm">
-              <a href="/CV_Fereshte-Shahi.pdf" download>
-                <Download className="mr-2 h-4 w-4" />
-                Lebenslauf
-              </a>
-            </Button>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -141,12 +135,6 @@ export default function Home() {
             <button onClick={() => scrollToSection("contact")} className="text-sm font-medium py-2 hover:text-primary">
               Kontakt
             </button>
-            <Button asChild size="sm" className="w-full">
-              <a href="/CV_Fereshte-Shahi.pdf" download>
-                <Download className="mr-2 h-4 w-4" />
-                Lebenslauf
-              </a>
-            </Button>
           </div>
         )}
       </header>
@@ -309,15 +297,6 @@ export default function Home() {
                   </div>
                 </div>
 
-
-                <div className="flex justify-center pt-6">
-                  <Button asChild>
-                    <a href="/CV_Fereshte-Shahi.pdf" download>
-                      <Download className="mr-2 h-4 w-4" />
-                      Download Full Resume
-                    </a>
-                  </Button>
-                </div>
               </div>
             </div>
           </div>
@@ -469,7 +448,7 @@ export default function Home() {
         <section id="contact" className="py-20 bg-secondary/20">
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-3xl font-bold mb-8 text-center"></h2>Im Kontakt treten
+              <h2 className="text-3xl font-bold mb-8 text-center">Im Kontakt treten</h2>
 
               <div className="grid md:grid-cols-2 gap-8">
                 <div>
@@ -477,7 +456,7 @@ export default function Home() {
                   <div className="space-y-4">
                     <div className="flex items-center">
                       <Mail className="h-5 w-5 mr-3 text-primary" />
-                      <a href="mailto:shuaibkarim302@gmail.com" className="text-muted-foreground hover:text-primary">
+                      <a href="mailto:fereshteshahi@outlook.com" className="text-muted-foreground hover:text-primary">
                         fereshteshahi@outlook.com
                       </a>
                     </div>

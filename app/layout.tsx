@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   title: "Fereshte Shahi | Frontend-Entwickler",
-  description: "Professional portfolio of Shuaib Karim, UI/UX Designer based in Gilgit, Pakistan",
+  description: "Portfolio von Fereshte Shahi, Front-End-Developer & UX/UI Designer in München",
     generator: 'v0.app'
 }
 

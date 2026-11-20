@@ -9,7 +9,7 @@ export default function ProjectsPage() {
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-2 text-lg font-bold">
-            <span>Shuaib Karim</span>
+            <span>Fereshte Shahi</span>
           </Link>
           <nav className="hidden md:flex gap-6">
             <Link href="/#work" className="text-sm font-medium transition-colors hover:text-primary">
@@ -25,9 +25,6 @@ export default function ProjectsPage() {
               Contact
             </Link>
           </nav>
-          <Button size="sm" className="hidden md:flex">
-            Resume
-          </Button>
           <Button variant="ghost" size="icon" className="md:hidden">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -234,7 +231,7 @@ export default function ProjectsPage() {
       <footer className="border-t py-6 md:py-0">
         <div className="container flex flex-col items-center justify-between gap-4 md:h-16 md:flex-row">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Shuaib Karim. All rights reserved.
+            © {new Date().getFullYear()} Fereshte Shahi. All rights reserved.
           </p>
           <div className="flex gap-4">
             <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
