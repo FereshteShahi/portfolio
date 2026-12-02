@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { useToast } from "@/hooks/use-toast"
-import { Send, Linkedin, ExternalLink, Mail, Phone, MapPin, Menu, X, Github } from "lucide-react"
+import { Download, Send, Linkedin, ExternalLink, Mail, Phone, MapPin, Menu, X, Github } from "lucide-react"
 
 export default function Home() {
   const { toast } = useToast()
@@ -112,6 +112,12 @@ export default function Home() {
             >
               Kontakt
             </button>
+            <Button asChild size="sm">
+              <a href="/Lebenslauf_Fereshte-Shahi.pdf" download>
+                <Download className="mr-2 h-4 w-4" />
+                Lebenslauf
+              </a>
+            </Button>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -135,6 +141,12 @@ export default function Home() {
             <button onClick={() => scrollToSection("contact")} className="text-sm font-medium py-2 hover:text-primary">
               Kontakt
             </button>
+            <Button asChild size="sm" className="w-full">
+              <a href="/Lebenslauf_Fereshte-Shahi.pdf" download>
+                <Download className="mr-2 h-4 w-4" />
+                Lebenslauf
+              </a>
+            </Button>
           </div>
         )}
       </header>
@@ -297,6 +309,14 @@ export default function Home() {
                   </div>
                 </div>
 
+                <div className="flex justify-center pt-6">
+                  <Button asChild>
+                    <a href="/Lebenslauf_Fereshte-Shahi.pdf" download>
+                      <Download className="mr-2 h-4 w-4" />
+                      Lebenslauf herunterladen
+                    </a>
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
