@@ -19,7 +19,22 @@ const config = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", "sans-serif"],
+        serif: ["var(--font-serif)", "serif"],
+        mono: ["var(--font-mono)", "monospace"],
+      },
       colors: {
+        page: "hsl(var(--page))",
+        ink: "hsl(var(--ink))",
+        brand: { DEFAULT: "hsl(var(--brand))", dark: "hsl(var(--brand-dark))" },
+        tech: "hsl(var(--tech))",
+        sky: {
+          hero: "hsl(var(--sky-hero))",
+          card: "hsl(var(--sky-card))",
+          soft: "hsl(var(--sky-soft))",
+          tint: "hsl(var(--sky-tint))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

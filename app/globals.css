@@ -24,6 +24,17 @@
     --input: 240 5.9% 90%;
     --ring: 270 50% 40%;
     --radius: 0.5rem;
+
+    /* Farben der Website */
+    --page: 225 67% 99%;
+    --ink: 214 67% 12%;
+    --brand: 204 69% 37%;
+    --brand-dark: 206 75% 28%;
+    --tech: 16 48% 32%;
+    --sky-hero: 209 85% 90%;
+    --sky-card: 207 89% 93%;
+    --sky-soft: 209 86% 94%;
+    --sky-tint: 208 81% 96%;
   }
 
   .dark {
@@ -58,25 +69,44 @@
   }
 }
 
-.gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-indigo-600;
-}
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
 
-.gradient-border {
-  position: relative;
-  border-radius: 0.5rem;
-  overflow: hidden;
-}
+  .section-heading {
+    @apply font-serif text-3xl font-bold text-ink md:text-4xl;
+  }
 
-.gradient-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 0.5rem;
-  padding: 2px;
-  background: linear-gradient(to right, #a78bfa, #818cf8);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+  .surface-card {
+    @apply rounded-3xl border border-slate-200 bg-white;
+  }
+
+  .entry-date {
+    @apply font-mono text-sm font-semibold text-brand;
+  }
+
+  .chip {
+    @apply rounded-full bg-sky-soft px-3 py-1 text-sm font-semibold text-brand-dark;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+  }
+
+  .btn {
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold transition-colors;
+  }
+
+  .btn-dark {
+    @apply bg-ink text-white hover:bg-brand-dark;
+  }
+
+  .btn-light {
+    @apply bg-white text-ink hover:bg-sky-soft;
+  }
+
+  .text-link {
+    @apply focus-ring underline underline-offset-4 hover:text-ink;
+  }
 }

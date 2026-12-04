@@ -1,14 +1,16 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { JetBrains_Mono, PT_Sans, PT_Serif } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 
-const inter = Inter({ subsets: ["latin"] })
+const sans = PT_Sans({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-sans" })
+const serif = PT_Serif({ subsets: ["latin"], weight: ["700"], variable: "--font-serif" })
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
-  title: "Fereshte Shahi | Frontend-Entwickler",
-  description: "Portfolio von Fereshte Shahi, Front-End-Developer & UX/UI Designer in München",
+  title: "Fereshte Shahi | Full-Stack-Entwicklerin",
+  description: "Portfolio von Fereshte Shahi, Full-Stack-Entwicklerin in München",
     generator: 'v0.app'
 }
 
@@ -18,9 +20,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+    <html lang="de" className="motion-safe:scroll-smooth" suppressHydrationWarning>
+      <body className={`${sans.variable} ${serif.variable} ${mono.variable} font-sans`}>
+        <ThemeProvider attribute="class" forcedTheme="light" enableSystem={false} disableTransitionOnChange>
           {children}
         </ThemeProvider>
       </body>

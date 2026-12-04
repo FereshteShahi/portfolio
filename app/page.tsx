@@ -1,560 +1,488 @@
 "use client"
 
-import type React from "react"
-
-import { useState, useEffect } from "react"
+import type { ReactNode } from "react"
+import { useState } from "react"
 import Image from "next/image"
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { useToast } from "@/hooks/use-toast"
-import { Download, Send, Linkedin, ExternalLink, Mail, Phone, MapPin, Menu, X, Github } from "lucide-react"
+import { Code, Database, Download, Github, Linkedin, Mail, Menu, PenLine, SquareTerminal, X } from "lucide-react"
+
+const CV_FILE = "/Lebenslauf_Fereshte-Shahi.pdf"
+const LINKEDIN = "https://linkedin.com/in/fereshte-shahi/"
+const GITHUB = "https://github.com/FereshteShahi"
+const EMAIL = "fereshteshahi@outlook.com"
+
+const navItems = [
+  { href: "#about", label: "Über mich" },
+  { href: "#experience", label: "Berufserfahrung" },
+  { href: "#work", label: "Projekte" },
+  { href: "#education", label: "Ausbildung" },
+  { href: "#contact", label: "Kontakt" },
+]
+
+const languages = ["Deutsch · C1", "Englisch · B2", "Persisch · Muttersprache"]
+
+const focusAreas = [
+  {
+    title: "StMUK-Prototypen",
+    text: "Prototypen für zwei webbasierte Portale im Team (Next.js 16, React 19, PostgreSQL 18)",
+  },
+  { title: "Live-Kundenprojekte", text: "Zwei live geschaltete Websites für reale Kunden" },
+]
+
+const skills = [
+  { icon: Code, title: "Frontend", text: "React, TypeScript, Next.js, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS" },
+  {
+    icon: Database,
+    title: "Backend & APIs",
+    text: "REST-APIs (Anbindung), PostgreSQL, Node.js, Express.js, SQL, NoSQL/MongoDB",
+  },
+  { icon: PenLine, title: "Design & UX/UI", text: "Webdesign, Figma, Prototyping" },
+  {
+    icon: SquareTerminal,
+    title: "DevOps & Tools",
+    text: "Git/GitHub, Docker, Kommandozeile, CI/CD-Pipeline, Cypress, Unit Testing (Jest), Scrum, Jira",
+  },
+]
+
+type Entry = { date: string; title: string; place: string; points: string[]; tech?: string[] }
+
+const experience: Entry[] = [
+  {
+    date: "08/2026 – 10/2026",
+    title: "Software-Entwicklung",
+    place: "Digitalschmiede Bayern (Vollzeit), München",
+    points: [
+      "Entwicklung von Prototypen für zwei webbasierte Portale zur Digitalisierung administrativer Prozesse in Zusammenarbeit mit dem StMUK.",
+      "Full-Stack-Entwicklung: Oberflächen, serverseitige Geschäftslogik und relationale Datenbankstrukturen.",
+      "Authentifizierung, Formularvalidierung, Sitzungsverwaltung und automatisierte PDF-Erstellung.",
+      "Iterative Prototypenentwicklung im interdisziplinären Team und Integration von Nutzerfeedback.",
+    ],
+    tech: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "KERN UX",
+      "Node.js 22",
+      "PostgreSQL 18",
+      "Drizzle ORM",
+      "Drizzle Kit",
+      "Zod",
+      "pdf-lib",
+      "GitHub",
+      "Figma",
+    ],
+  },
+  {
+    date: "06/2025 – 08/2025",
+    title: "Frontend-Entwicklung",
+    place: "Witjaw (Praktikum, Vollzeit), München",
+    points: [
+      "Mitarbeit im agilen Scrum-Team und Umsetzung von Figma-Designs in responsive Benutzeroberflächen.",
+      "Interaktive Funktionalitäten mit React Flow sowie Integration und Verarbeitung von REST-APIs.",
+      "Code Reviews und enge Zusammenarbeit mit Entwicklern sowie UX/UI-Designern.",
+    ],
+    tech: ["React", "TypeScript", "React Flow", "AWS Amplify UI", "REST-APIs", "Figma"],
+  },
+  {
+    date: "07/2023 – 05/2025",
+    title: "Bürokraft",
+    place: "Taxiunternehmen (Aushilfe), München",
+    points: ["Organisatorische und allgemeine Büroaufgaben, Lohn- und Gehaltsabrechnung sowie Dokumentation."],
+  },
+]
+
+const projects = [
+  {
+    image: "/duygu-froehlich.jpg",
+    alt: "Website der Psychologin Duygu Fröhlich",
+    meta: "04/2025 – 07/2025 · Kundenprojekt",
+    title: "Frontend-Entwicklung (duygu-froehlich.de)",
+    text: "Konzeption, Gestaltung und Entwicklung einer Website für eine psychologische Beratungspraxis in München – vom Figma-Entwurf bis zum Livegang, inklusive EmailJS-Kontaktformular.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "EmailJS", "Figma"],
+    website: "https://www.duygu-froehlich.de",
+    repo: "https://github.com/FereshteShahi/psychologin-froehlich",
+  },
+  {
+    image: "/lennart-erschler.jpg",
+    alt: "Website des Künstlers Lennart Erschler",
+    meta: "02/2025 – 03/2025 · Teamprojekt",
+    title: "Frontend-Entwicklung (kunst-artlenn.com)",
+    text: "Abschlussprojekt im Frontend-Bootcamp für einen realen Kunden aus dem Kunstbereich in München – Umsetzung des Headers und mehrerer Seiten.",
+    tech: ["React", "JavaScript", "CSS", "Responsive Design", "Figma"],
+    website: "https://www.kunst-artlenn.com/",
+    repo: "https://github.com/FereshteShahi/Kunstprojekt-Lennart-Erschler",
+  },
+  {
+    image: "/Reservations System.png",
+    alt: "Symbolbild des Reservierungssystems",
+    meta: "Webanwendung",
+    title: "Reservierungssystem",
+    text: "Website mit Registrierung und Login, auf der man Termine erstellen und löschen kann – mit automatischer E-Mail-Benachrichtigung an die Psychologin.",
+    tech: ["Next.js", "PostgreSQL", "REST-APIs", "TypeScript", "Figma", "Tailwind CSS", "EmailJS"],
+    repo: "https://github.com/FereshteShahi/Booking-System-Backend",
+  },
+]
+
+const education: Entry[] = [
+  {
+    date: "09/2024 – 08/2025",
+    title: "Full-Stack Development Weiterbildung",
+    place: "ReDi School of Digital Integration, München",
+    points: [
+      "Intensives Vollzeit-Bootcamp mit JavaScript, TypeScript, React, Next.js, Node.js und SQL.",
+      "Praxisnahe Full-Stack-Projekte mit Git, Docker, REST-APIs und agilen Methoden.",
+      "Erfolgreicher Abschluss mit IHK-Zertifikat.",
+    ],
+  },
+  {
+    date: "12/2013 – 06/2016",
+    title: "Software Engineering Studium",
+    place: "Azad University, Iran",
+    points: [
+      "Schwerpunkte: Programmierung (C++, C#), Algorithmen und Software Engineering.",
+      "Von der ZAB in Deutschland auf Berufsfachschulebene anerkannt.",
+    ],
+  },
+]
+
+type ShortEntry = { date: string; title: string; place: string; text?: string }
+
+const courses: ShortEntry[] = [
+  { date: "01/2026 – 06/2026", title: "Englischkurs (B1–C1)", place: "Learning Digital, München" },
+  {
+    date: "09/2025 – 02/2026",
+    title: "Weiterbildung und Jobcoaching",
+    place: "Deutsche Angestellten-Akademie (DAA), München",
+  },
+  { date: "01/2019 – 07/2024", title: "Integrations- und Deutschkurse (B1–C1)", place: "Volkshochschule, München" },
+]
+
+const volunteering: ShortEntry[] = [
+  {
+    date: "10/2025 – heute",
+    title: "Condrobs e.V., Familienzentrum Ramersdorf",
+    place: "Freiwillige Unterstützung, München",
+    text: "Unterstützung einer persischen Eltern-Kind-Gruppe zur sozialen Integration.",
+  },
+  {
+    date: "02/2025",
+    title: "BayCode 2025, Bayern",
+    place: "Freiwillige Mitarbeit, München",
+    text: "Programmierkurse für Jugendliche zur Vermittlung digitaler Kompetenzen.",
+  },
+]
+
+const external = { target: "_blank", rel: "noopener noreferrer" }
+
+function Chip({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <span className={`chip ${className}`}>{children}</span>
+  )
+}
+
+function EntryCard({ entry }: { entry: Entry }) {
+  return (
+    <article className="surface-card grid gap-5 p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10 md:p-8">
+      <div>
+        <p className="entry-date">{entry.date}</p>
+        <h3 className="mt-1 text-xl font-bold text-ink">{entry.title}</h3>
+        <p className="text-slate-600">{entry.place}</p>
+      </div>
+      <div>
+        <ul className="list-disc space-y-2 pl-5">
+          {entry.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+        {entry.tech && <p className="mt-4 font-mono text-sm text-tech">{entry.tech.join(" · ")}</p>}
+      </div>
+    </article>
+  )
+}
+
+function ShortList({ title, items }: { title: string; items: ShortEntry[] }) {
+  return (
+    <div>
+      <h2 className="section-heading mb-6">{title}</h2>
+      <div className="space-y-4">
+        {items.map((item) => (
+          <article key={item.title} className="surface-card p-6">
+            <p className="entry-date">{item.date}</p>
+            <h3 className="mt-1 text-xl font-bold text-ink">{item.title}</h3>
+            <p className="text-slate-600">{item.place}</p>
+            {item.text && <p className="mt-2">{item.text}</p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export default function Home() {
-  const { toast } = useToast()
-  const [name, setName] = useState("")
-  const [email, setEmail] = useState("")
-  const [message, setMessage] = useState("")
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState("home")
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = ["home", "about", "work", "contact"]
-
-      for (const section of sections) {
-        const element = document.getElementById(section)
-        if (element) {
-          const rect = element.getBoundingClientRect()
-          if (rect.top <= 100 && rect.bottom >= 100) {
-            setActiveSection(section)
-            break
-          }
-        }
-      }
-    }
-
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-
-    try {
-      // In a real implementation, you would send this data to your backend
-      // For now, we'll simulate a successful submission
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-
-      toast({
-        title: "Message sent!",
-        description: "Thank you for reaching out. I'll get back to you soon.",
-      })
-
-      // Reset form
-      setName("")
-      setEmail("")
-      setMessage("")
-    } catch (error) {
-      toast({
-        title: "Something went wrong",
-        description: "Your message couldn't be sent. Please try again.",
-        variant: "destructive",
-      })
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId)
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" })
-    }
-    setMobileMenuOpen(false)
-  }
+  const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <div className="min-h-screen flex flex-col dark">
-      {/* Header */}
-      <header className="sticky top-0 z-50 backdrop-blur-md bg-background/80 border-b border-border">
-        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <Link href="/" className="text-xl font-bold gradient-text">
+    <div id="home" className="min-h-screen bg-page text-[17px] leading-relaxed text-slate-800">
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
+        <div className="page-container flex h-20 items-center justify-between">
+          <a href="#home" className="flex items-center gap-2 text-lg font-bold text-ink focus-ring">
+            <span className="h-2.5 w-2.5 rounded-full bg-brand" aria-hidden="true" />
             Fereshte Shahi
-          </Link>
+          </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            <button
-              onClick={() => scrollToSection("home")}
-              className={`text-sm font-medium transition-colors hover:text-primary ${activeSection === "home" ? "text-primary" : "text-muted-foreground"}`}
-            >
-              Startseite
-            </button>
-            <button
-              onClick={() => scrollToSection("about")}
-              className={`text-sm font-medium transition-colors hover:text-primary ${activeSection === "about" ? "text-primary" : "text-muted-foreground"}`}
-            >
-              Über mich
-            </button>
-            <button
-              onClick={() => scrollToSection("work")}
-              className={`text-sm font-medium transition-colors hover:text-primary ${activeSection === "work" ? "text-primary" : "text-muted-foreground"}`}
-            >
-              Projekte
-            </button>
-            <button
-              onClick={() => scrollToSection("contact")}
-              className={`text-sm font-medium transition-colors hover:text-primary ${activeSection === "contact" ? "text-primary" : "text-muted-foreground"}`}
-            >
-              Kontakt
-            </button>
-            <Button asChild size="sm">
-              <a href="/Lebenslauf_Fereshte-Shahi.pdf" download>
-                <Download className="mr-2 h-4 w-4" />
-                Lebenslauf
+          <nav aria-label="Hauptnavigation" className="hidden items-center gap-7 lg:flex">
+            {navItems.map((item) => (
+              <a key={item.href} href={item.href} className="text-ink hover:text-brand focus-ring">
+                {item.label}
               </a>
-            </Button>
+            ))}
           </nav>
 
-          {/* Mobile Menu Button */}
-          <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </Button>
+          <a href={CV_FILE} download className="btn btn-dark max-lg:hidden">
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Lebenslauf
+          </a>
+
+          <button
+            type="button"
+            className="rounded-full p-2 text-ink lg:hidden focus-ring"
+            aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
         </div>
 
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <div className="md:hidden absolute w-full bg-background border-b border-border py-4 px-4 flex flex-col space-y-4">
-            <button onClick={() => scrollToSection("home")} className="text-sm font-medium py-2 hover:text-primary">
-              Startseite
-            </button>
-            <button onClick={() => scrollToSection("about")} className="text-sm font-medium py-2 hover:text-primary">
-              Über mich
-            </button>
-            <button onClick={() => scrollToSection("work")} className="text-sm font-medium py-2 hover:text-primary">
-              Projekte
-            </button>
-            <button onClick={() => scrollToSection("contact")} className="text-sm font-medium py-2 hover:text-primary">
-              Kontakt
-            </button>
-            <Button asChild size="sm" className="w-full">
-              <a href="/Lebenslauf_Fereshte-Shahi.pdf" download>
-                <Download className="mr-2 h-4 w-4" />
-                Lebenslauf
+        {menuOpen && (
+          <nav
+            id="mobile-menu"
+            aria-label="Mobile Navigation"
+            className="flex flex-col gap-1 border-t border-slate-200 px-5 py-4 lg:hidden"
+          >
+            {navItems.map((item) => (
+              <a key={item.href} href={item.href} className="py-2 text-ink" onClick={() => setMenuOpen(false)}>
+                {item.label}
               </a>
-            </Button>
-          </div>
+            ))}
+            <a href={CV_FILE} download className="btn btn-dark mt-2">
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Lebenslauf
+            </a>
+          </nav>
         )}
       </header>
 
-      <main className="flex-1">
-        {/* Hero Section */}
-        <section id="home" className="py-20 md:py-32">
-          <div className="container mx-auto px-4">
-            <div className="flex flex-col md:flex-row items-center gap-8 md:gap-16">
-              <div className="flex-1 space-y-6">
-                <h1 className="text-4xl md:text-6xl font-bold leading-tight">
-                  Hallo, ich bin  <span className="gradient-text">Fereshte Shahi</span>
-                </h1>
-                <h2 className="text-2xl md:text-3xl font-medium text-muted-foreground">Front-End-Developer & UX/UI DESIGNER</h2>
-                <p className="text-lg text-muted-foreground max-w-xl">
-                  Leidenschaftlich daran interessiert, innovative Weblösungen zu entwickeln, die Funktionalität und Design verbinden.
-                  Stets motiviert, neue Technologien zu erlernen und kreative Ideen in moderne, responsive Benutzeroberflächen umzusetzen.
-                </p>
-                <div className="flex flex-wrap gap-4 pt-4">
-                  <Button onClick={() => scrollToSection("about")}>Erfahre mehr über mich</Button>
-                  <Button variant="outline" onClick={() => scrollToSection("contact")}>
-                    Im Kontakt treten
-                  </Button>
-                </div>
+      <main>
+        <section className="bg-sky-hero">
+          <div className="page-container grid items-center gap-12 py-12 md:grid-cols-[minmax(0,1fr)_340px] md:py-16">
+            <div>
+              <div className="flex flex-wrap gap-2">
+                <Chip className="bg-white">Full-Stack-Entwicklerin · München</Chip>
+                <Chip className="bg-white font-mono">React · TypeScript · Next.js</Chip>
               </div>
-              <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-primary/20">
-                <Image
-                  src="/CV-Bild_Fereshte-Shahi.jpg"
-                  alt="FERESHTE SHAHI"
-                  fill
-                  className="object-cover"
-                  priority
-                />
+              <h1 className="mt-6 font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl lg:text-[56px]">
+                Hallo, ich bin Fereshte.
+              </h1>
+              <p className="mt-5 max-w-xl text-lg">
+                Ich entwickle Webanwendungen mit React, TypeScript und Next.js – vom Figma-Entwurf bis zum Livegang. Mit
+                UX-Verständnis und gezieltem Einsatz von Claude Code.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href="#work" className="btn btn-dark">
+                  Meine Projekte ansehen
+                </a>
+                <a href="#contact" className="btn btn-light">
+                  Kontakt aufnehmen
+                </a>
+              </div>
+            </div>
+
+            <div className="mx-auto w-full max-w-[340px] rounded-3xl bg-white p-5">
+              <Image
+                src="/Fereshte-Shahi.jpg"
+                alt="Porträt von Fereshte Shahi"
+                width={552}
+                height={523}
+                priority
+                className="aspect-[15/14] w-full rounded-2xl object-cover brightness-105 saturate-[.95]"
+              />
+              <div className="mt-4 flex items-center justify-between gap-3 px-1">
+                <p className="leading-snug">
+                  <span className="block font-bold text-ink">Fereshte Shahi</span>
+                  <span className="text-[15px] text-brand-dark">Full-Stack-Entwicklerin</span>
+                </p>
+                <span className="flex items-center gap-2 rounded-full bg-sky-soft px-3 py-1 text-sm font-bold text-ink">
+                  <span className="h-2 w-2 rounded-full bg-brand" aria-hidden="true" />
+                  Verfügbar
+                </span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Über mich Section */}
-        <section id="about" className="py-20 bg-secondary/20">
-          <div className="container mx-auto px-4">
-            <div className="max-w-3xl mx-auto">
-              <h2 className="text-3xl font-bold mb-8 text-center">Über mich</h2>
-
-              <div className="space-y-6">
-                <p className="text-lg">
-                  Engagierte Nachwuchs-Webentwicklerin
-                  mit einem Studium in Software Engineering und
-                  Weiterbildung im Full-Stack Development
-                  an der ReDI School. Praktische Erfahrung
-                  mit HTML, CSS, JavaScript, React, Next.js,
-                  Tailwind, Node.js und AWS Amplify.
-                  Praktikantin bei Witjaw mit Schwerpunkt
-                  auf Frontend-Entwicklung und
-                  nutzerzentriertem Design.
+        <section id="about" className="scroll-mt-20 py-14 md:py-16">
+          <div className="page-container">
+            <div className="grid gap-6 lg:grid-cols-3">
+              <div className="surface-card p-6 md:p-9 lg:col-span-2">
+                <h2 className="section-heading">Über mich</h2>
+                <p className="mt-4">
+                  Junior Full-Stack-Entwicklerin mit Fokus auf React, TypeScript und Next.js. Im Rahmen eines
+                  dreimonatigen Digitalschmiede-Fellowships entwickelte ich gemeinsam mit einem interdisziplinären Team
+                  Prototypen für zwei webbasierte Portale für das Bayerische Staatsministerium für Unterricht und Kultus (StMUK).
+                  Darüber hinaus bringe ich praktische Erfahrung aus einem Frontend-Praktikum mit React Flow und AWS
+                  Amplify UI sowie aus zwei live geschalteten Kundenprojekten mit. Ich verbinde UX-Verständnis mit der
+                  sauberen und responsiven Umsetzung von Figma-Designs und nutze Claude Code gezielt zur Entwicklung,
+                  Optimierung und Fehlersuche.
                 </p>
-
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="gradient-border p-6 bg-card">
-                    <h3 className="text-xl font-semibold mb-4">Berufserfahrungen</h3>
-                    <div className="space-y-4">
-                      <div>
-                        <h4 className="font-medium">Front-End-Developer</h4>
-                        <p className="text-sm text-muted-foreground">Witjaw (München) | 06/2025 - 08/2025</p>
-                        <ul className="list-disc list-inside text-sm mt-2 text-muted-foreground">
-                          <li>Entwicklung und Gestaltung moderner UI-Komponenten mit Figma, React und AWS Amplify UI</li>
-                          <li>Umsetzung komplexer Frontend-Funktionalitäten, einschließlichReactFlow-Integrationen</li>
-                          <li>Eigenständige Ticketbearbeitung, Code Reviews (Pull Requests) und enge Zusammenarbeit im agilen Team</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="font-medium">FRONTEND DEVELOPER (PRO-BONO-PROJEKT)</h4>
-                        <p className="text-sm text-muted-foreground">Duygu Froehlich (München) | 04/2025 - 07/2025</p>
-                        <ul className="list-disc list-inside text-sm mt-2 text-muted-foreground">
-                          <li>Konzeption und Gestaltung der professionellen, responsiven Website duygu-freohlich.de zur Präsentation psychologischer Beratungsdienstleistungen</li>
-                          <li>Implementierung eines mehrsprachigen Zugangs zur besseren Erreichbarkeit internationaler Klient*innen</li>
-                          <li>Fokus auf nutzerfreundliches Design, Barrierefreiheit und klare Informationsstruktur</li>
-
-                        </ul>
-                      </div>
-
-                      <div>
-                        <h4 className="font-medium">BÜROKRAFT (AUSHILFE)</h4>
-                        <p className="text-sm text-muted-foreground"> Taxiunternehmen, München | 07/2023 - 05/2025</p>
-                        <ul className="list-disc list-inside text-sm mt-2 text-muted-foreground">
-                          <li> Durchführung organisatorischer und Allgemeiner Aufgaben als Bürokraft</li>
-                          <li>Lohn- und Gehaltsabrechnung</li>
-                          <li> Verwaltung von Büroprozessen, Dokumentation</li>
-
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="gradient-border p-6 bg-card">
-                    <h3 className="text-xl font-semibold mb-4"> BILDUNGSWEG & WEITERBILDUNG</h3>
-                    <div className="space-y-4">
-                      <div>
-                        <h4 className="font-medium">Deutsche Angestellten Akademie München (DAA)</h4>
-                        <p className="text-sm text-muted-foreground mt-1"> Weiterbildende und berufsbegleitende Maßnahme – Jobcoaching, Seit 09 / 2025 - heute                        </p>
-                      </div>
-                      <div>
-                        <h4 className="font-medium">Full-Stack Development Weiterbildung, München</h4>
-                        <p className="text-sm text-muted-foreground mt-1">
-                          ReDi School of Digital Integration mit IHK-Zertifikate
-                        </p>
-                        <p className="text-sm text-muted-foreground mt-1">
-                       09/2024 - 08/2025          </p>
-                      </div>
-                      <div>
-                        <h4 className="font-medium">  Integrations-und Deutschkurse, Volkshochschule (B1-C1 zertifiziert)</h4>
-                        <p className="text-xs text-muted-foreground">
-                          01/2019 - 07/2024
-                        </p>
-                      </div>
-                      <div>
-                        <h4 className="font-medium">Elternzeit - Kinderbetreuung</h4>
-                        <p className="text-xs text-muted-foreground"> 01/2020 - 01/2022
-                        </p>
-                      </div>
-                      <div>
-                        <h4 className="font-medium">   Software Engineering Studium, Azad University, Iran (Anerkennungsprozess läuft)</h4>
-                        <p className="text-xs text-muted-foreground">
-                           12/2013 - 2/2015
-                        </p>
-                      </div>
-
-
-                    </div>
-                  </div>
-
-                  <div className="gradient-border m-auto p-6 bg-card">
-                    <h3 className="text-xl font-semibold mb-4">Kenntnisse</h3>
-                    <div className="space-y-4">
-                      <div>
-                        <h4 className="font-medium">Frontend</h4>
-                        <p className="text-sm text-muted-foreground mt-1">
-                          HTML, CSS, JavaScript, TypeScript, React, Responsive Design, User Interface Implementation
-                        </p>
-                      </div>
-                      <div>
-                        <h4 className="font-medium">Backend</h4>
-                        <p className="text-sm text-muted-foreground mt-1">
-                          Node.js, REST APIs, express.js, Next.js
-                        </p>
-                      </div>
-                      <div>
-                        <h4 className="font-medium"> DevOps & Tools</h4>
-                        <p className="text-xs text-muted-foreground">
-                          Git, GitHub, VS Code, Kommandozeile, SQL, Docker, CI/CD, Pipeline, Unit Testing(Jest), Scrum, Jira
-                        </p>
-                      </div>
-
-                      <div>
-                        <h4 className="font-medium">Design & UX/UI</h4>
-                        <p className="text-xs text-muted-foreground"> Responsive Design, Webdesign-Grundlagen, Figma, Prototyping
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex justify-center pt-6">
-                  <Button asChild>
-                    <a href="/Lebenslauf_Fereshte-Shahi.pdf" download>
-                      <Download className="mr-2 h-4 w-4" />
-                      Lebenslauf herunterladen
-                    </a>
-                  </Button>
+                <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-5">
+                  <span className="mr-1 font-bold text-ink">Sprachen:</span>
+                  {languages.map((language) => (
+                    <Chip key={language}>{language}</Chip>
+                  ))}
                 </div>
               </div>
+
+              <div className="rounded-3xl bg-sky-card p-6 md:p-8">
+                <h2 className="section-heading">Schwerpunkte</h2>
+                <div className="mt-5 space-y-4">
+                  {focusAreas.map((area) => (
+                    <div key={area.title} className="rounded-2xl bg-white p-5">
+                      <h3 className="text-xl font-bold text-ink">{area.title}</h3>
+                      <p className="text-base text-slate-600">{area.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {skills.map(({ icon: Icon, title, text }) => (
+                <div key={title} className="surface-card p-6">
+                  <h3 className="flex items-center gap-2 text-lg font-bold text-ink">
+                    <Icon className="h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-base text-slate-600">{text}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Work Section */}
-<section id="work" className="py-20">
-  <div className="container mx-auto px-4">
-    <div className="max-w-5xl mx-auto text-center">
-      <h2 className="text-3xl font-bold mb-4">Projekte</h2>
-      <p className="text-lg text-muted-foreground mb-12">
-        Hier unten können Sie meine bisherigen Projekte sehen.
-      </p>
-
-      {/* --- Projekte Grid --- */}
-      <div className="grid md:grid-cols-3 gap-10">
-        {/* === Projekt 1: Duygu Fröhlich === */}
-        <div className="group relative p-6 rounded-2xl bg-card border border-border shadow-md hover:shadow-xl transition-all duration-500">
-          <div className="relative w-full h-80 md:h-96 overflow-hidden rounded-xl border-4 border-primary/20">
-            <Image
-              src="/duygu-froehlich.jpg"
-              alt="Webdesign-Projekt für Psychologin Duygu Fröhlich"
-              fill
-              className="object-cover transition-transform duration-500 group-hover:scale-110 group-hover:blur-sm"
-              priority
-            />
-
-            {/* Overlay mit Buttons */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/40 backdrop-blur-sm">
-              <a
-                href="https://www.duygu-froehlich.de"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mb-3 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/80 transition-colors"
-              >
-                Webseite
-              </a>
-              <a
-                href="https://github.com/FereshteShahi/psychologin-froehlich"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/80 transition-colors"
-              >
-                GitHub Repository
-              </a>
+        <section id="experience" className="scroll-mt-20 bg-sky-tint py-14 md:py-16">
+          <div className="page-container">
+            <h2 className="section-heading mb-6">Berufserfahrung</h2>
+            <div className="space-y-5">
+              {experience.map((entry) => (
+                <EntryCard key={entry.title} entry={entry} />
+              ))}
             </div>
           </div>
-          <p className="text-sm mt-10 text-muted-foreground text-center">
-                Eine zweisprachige, responsive und nutzerfreundliche Website, erstellt mit Next.js, TypeScript, Figma, Tailwind, GitHub und EmailJS.
-                      </p>
-        </div>
+        </section>
 
-        {/* === Projekt 2: Lennart Erschler === */}
-        <div className="group relative p-6 rounded-2xl bg-card border border-border shadow-md hover:shadow-xl transition-all duration-500">
-          <div className="relative w-full h-80 md:h-96 overflow-hidden rounded-xl border-4 border-primary/20">
-            <Image
-              src="/lennart-erschler.jpg"
-              alt="Künstler-Website Lennart Erschler – Contemporary Art Projekt"
-              fill
-              className="object-cover transition-transform duration-500 group-hover:scale-110 group-hover:blur-sm"
-              priority
-            />
-
-            {/* Overlay mit Buttons */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/40 backdrop-blur-sm">
-              <a
-                href="https://www.kunst-artlenn.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mb-3 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/80 transition-colors"
-              >
-                Webseite
-              </a>
-              <a
-                href="https://github.com/FereshteShahi/Kunstprojekt-Lennart-Erschler"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/80 transition-colors"
-              >
-                GitHub Repository
-              </a>
-            </div>
-          </div>
-          <p className="text-sm mt-10 text-muted-foreground text-center">
-             Eine responsive und benutzerfreundliche Website mit klarer Struktur und modernem Design.
-              Erstellt mit React, HTML und CSS.        
-              </p>
-        </div>
-
-        {/* === Projekt 3: Reservierungssystem === */}
-        <div className="group relative p-6 rounded-2xl bg-card border border-border shadow-md hover:shadow-xl transition-all duration-500">
-          <div className="relative w-full h-80 md:h-96 overflow-hidden rounded-xl border-4 border-primary/20">
-            <Image
-              src="/Reservations System.png"
-              alt="Online-Reservierungssystem – Interaktionsdesign Projekt"
-              fill
-              className="object-cover transition-transform duration-500 group-hover:scale-110 group-hover:blur-sm"
-              priority
-            />
-
-            {/* Overlay mit Buttons */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/40 backdrop-blur-sm">
-              <a
-                href="https://github.com/FereshteShahi/Booking-System-Backend"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/80 transition-colors"
-              >
-              GitHub Repository
-              </a>
-            </div>
-          </div>
-          <p className="text-sm mt-10 text-muted-foreground text-center">
-            Eine moderne Website mit Registrierung und Login, auf der man Termine erstellen, löschen und die Psychologin automatisch per E-Mail informieren kann.
-            Erstellt mit Next.js, PostgreSQL, REST APIs, TypeScript, Figma, Tailwind und EmailJS.     
-              </p>
-        </div>
-      </div>
-
-      {/* --- GitHub Section unten --- */}
-      <div className="gradient-border p-8 mt-20 bg-card flex flex-col items-center rounded-2xl shadow-md">
-        <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-6">
-          <ExternalLink className="h-8 w-8 text-primary" />
-        </div>
-        <h3 className="text-2xl font-semibold mb-4">
-          Meine Repositories auf GitHub ansehen
-        </h3>
-        <p className="text-muted-foreground mb-8 max-w-md text-center">
-          Entdecke auf meinem GitHub meine Projekte in UI/UX-Design und Webentwicklung        </p>
-        <Button asChild size="lg">
-          <a
-            href="https://github.com/FereshteShahi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center"
-          >
-            <ExternalLink className="mr-2 h-5 w-5" />
-          GitHub Profil
-          </a>
-        </Button>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-        {/* Contact Section */}
-        <section id="contact" className="py-20 bg-secondary/20">
-          <div className="container mx-auto px-4">
-            <div className="max-w-3xl mx-auto">
-              <h2 className="text-3xl font-bold mb-8 text-center">Im Kontakt treten</h2>
-
-              <div className="grid md:grid-cols-2 gap-8">
-                <div>
-                  <h3 className="text-xl font-semibold mb-6">Kontakt Information</h3>
-                  <div className="space-y-4">
-                    <div className="flex items-center">
-                      <Mail className="h-5 w-5 mr-3 text-primary" />
-                      <a href="mailto:fereshteshahi@outlook.com" className="text-muted-foreground hover:text-primary">
-                        fereshteshahi@outlook.com
+        <section id="work" className="scroll-mt-20 py-14 md:py-16">
+          <div className="page-container">
+            <h2 className="section-heading mb-6">Projekte</h2>
+            <div className="space-y-5">
+              {projects.map((project) => (
+                <article
+                  key={project.title}
+                  className="surface-card grid overflow-hidden md:grid-cols-[330px_minmax(0,1fr)]"
+                >
+                  <div className="relative h-60 md:h-full md:min-h-[270px]">
+                    <Image
+                      src={project.image}
+                      alt={project.alt}
+                      fill
+                      sizes="(min-width: 768px) 330px, 100vw"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="p-6 md:p-8">
+                    <p className="entry-date">{project.meta}</p>
+                    <h3 className="mt-1 text-xl font-bold text-ink [overflow-wrap:anywhere]">{project.title}</h3>
+                    <p className="mt-2">{project.text}</p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {project.tech.map((tech) => (
+                        <Chip key={tech} className="font-mono">
+                          {tech}
+                        </Chip>
+                      ))}
+                    </div>
+                    <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-bold text-brand">
+                      {project.website && (
+                        <a
+                          href={project.website}
+                          {...external}
+                          aria-label={`Webseite: ${project.title}`}
+                          className="text-link"
+                        >
+                          Webseite
+                        </a>
+                      )}
+                      <a
+                        href={project.repo}
+                        {...external}
+                        aria-label={`GitHub Repository: ${project.title}`}
+                        className="text-link"
+                      >
+                        GitHub Repository
                       </a>
                     </div>
-              
-                    <div className="flex items-center">
-                      <MapPin className="h-5 w-5 mr-3 text-primary" />
-                      <span className="text-muted-foreground">München, Deutschland</span>
-                    </div>
                   </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-                  <h3 className="text-xl font-semibold mt-8 mb-6">Kontakt mich</h3>
-                  <div className="flex space-x-4">
-                    <Button asChild variant="outline" size="icon">
-                      <a
-                        href="https://linkedin.com/in/fereshte-shahi/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="LinkedIn Profile"
-                      >
-                        <Linkedin className="h-5 w-5" />
-                      </a>
-                    </Button>
-                    <Button asChild variant="outline" size="icon">
-                      <a
-                        href="https://github.com/FereshteShahi"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="GitHub Profile"
-                      >
-                        <Github className="h-5 w-5" />
-                      </a>
-                    </Button>
-                    <Button asChild variant="outline" size="icon">
-                      <a href="mailto:fereshteshahi@outlook.com" aria-label="Email">
-                        <Mail className="h-5 w-5" />
-                      </a>
-                    </Button>
-                  </div>
-                </div>
+        <section id="education" className="scroll-mt-20 pb-14 md:pb-16">
+          <div className="page-container">
+            <h2 className="section-heading mb-6">Ausbildung</h2>
+            <div className="space-y-5">
+              {education.map((entry) => (
+                <EntryCard key={entry.title} entry={entry} />
+              ))}
+            </div>
+            <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-6">
+              <ShortList title="Kurse" items={courses} />
+              <ShortList title="Ehrenamt" items={volunteering} />
+            </div>
+          </div>
+        </section>
 
-
+        <section id="contact" className="scroll-mt-24 pb-12">
+          <div className="page-container">
+            <div className="flex flex-col gap-6 rounded-3xl bg-sky-hero p-7 md:p-12 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <h2 className="section-heading">Kontakt</h2>
+                <a href={`mailto:${EMAIL}`} className="mt-2 block hover:underline focus-ring">
+                  {EMAIL}
+                </a>
+                <p>München, Deutschland</p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <a href={`mailto:${EMAIL}`} className="btn btn-dark">
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  E-Mail schreiben
+                </a>
+                <a href={LINKEDIN} {...external} className="btn btn-light">
+                  <Linkedin className="h-4 w-4" aria-hidden="true" />
+                  LinkedIn
+                </a>
+                <a href={GITHUB} {...external} className="btn btn-light">
+                  <Github className="h-4 w-4" aria-hidden="true" />
+                  GitHub
+                </a>
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="py-6 border-t border-border">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} Fereshte Shahi. All rights reserved.
-            </p>
-            <div className="flex space-x-6 mt-4 md:mt-0">
-              <a
-                href="https://linkedin.com/in/fereshte-shahi/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary"
-              >
-                LinkedIn
-              </a>
-              <a
-                href="https://github.com/FereshteShahi"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary"
-              >
-                GitHub
-              </a>
-              <a href="mailto:fereshteshahi@outlook.com" className="text-muted-foreground hover:text-primary">
-                Email
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <footer className="pb-8 text-center text-[15px]">© {new Date().getFullYear()} Fereshte Shahi</footer>
     </div>
   )
 }
