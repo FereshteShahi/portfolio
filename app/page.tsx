@@ -1,7 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { Code, Database, Download, Github, Linkedin, Mail, Menu, PenLine, SquareTerminal, X } from "lucide-react"
 
@@ -21,11 +21,8 @@ const navItems = [
 const languages = ["Deutsch · C1", "Englisch · B2", "Persisch · Muttersprache"]
 
 const focusAreas = [
-  {
-    title: "StMUK-Prototypen",
-    text: "Prototypen für zwei webbasierte Portale im Team (Next.js 16, React 19, PostgreSQL 18)",
-  },
-  { title: "Live-Kundenprojekte", text: "Zwei live geschaltete Websites für reale Kunden" },
+  { title: "StMUK-Prototypen", text: "Zwei Portal-Prototypen im Team" },
+  { title: "Live-Kundenprojekte", text: "Zwei Websites für reale Kunden" },
 ]
 
 const skills = [
@@ -52,9 +49,8 @@ const experience: Entry[] = [
     place: "Digitalschmiede Bayern (Vollzeit), München",
     points: [
       "Entwicklung von Prototypen für zwei webbasierte Portale zur Digitalisierung administrativer Prozesse in Zusammenarbeit mit dem StMUK.",
-      "Full-Stack-Entwicklung: Oberflächen, serverseitige Geschäftslogik und relationale Datenbankstrukturen.",
-      "Authentifizierung, Formularvalidierung, Sitzungsverwaltung und automatisierte PDF-Erstellung.",
-      "Iterative Prototypenentwicklung im interdisziplinären Team und Integration von Nutzerfeedback.",
+      "Full-Stack-Entwicklung von Oberflächen, Geschäftslogik und Datenbanken – inklusive Authentifizierung, Formularvalidierung und automatisierter PDF-Erstellung.",
+      "Iterative Entwicklung im interdisziplinären Team und Integration von Nutzerfeedback.",
     ],
     tech: [
       "Next.js 16",
@@ -79,7 +75,7 @@ const experience: Entry[] = [
     points: [
       "Mitarbeit im agilen Scrum-Team und Umsetzung von Figma-Designs in responsive Benutzeroberflächen.",
       "Interaktive Funktionalitäten mit React Flow sowie Integration und Verarbeitung von REST-APIs.",
-      "Code Reviews und enge Zusammenarbeit mit Entwicklern sowie UX/UI-Designern.",
+      "Code Reviews und enge Zusammenarbeit mit anderen Entwicklern sowie UX/UI-Designern.",
     ],
     tech: ["React", "TypeScript", "React Flow", "AWS Amplify UI", "REST-APIs", "Figma"],
   },
@@ -145,31 +141,17 @@ const education: Entry[] = [
   },
 ]
 
-type ShortEntry = { date: string; title: string; place: string; text?: string }
+type ShortEntry = { date: string; title: string; place: string }
 
 const courses: ShortEntry[] = [
-  { date: "01/2026 – 06/2026", title: "Englischkurs (B1–C1)", place: "Learning Digital, München" },
-  {
-    date: "09/2025 – 02/2026",
-    title: "Weiterbildung und Jobcoaching",
-    place: "Deutsche Angestellten-Akademie (DAA), München",
-  },
-  { date: "01/2019 – 07/2024", title: "Integrations- und Deutschkurse (B1–C1)", place: "Volkshochschule, München" },
+  { date: "01/2026 – 06/2026", title: "Englischkurs (B1–C1)", place: "Learning Digital" },
+  { date: "09/2025 – 02/2026", title: "Weiterbildung und Jobcoaching", place: "DAA" },
+  { date: "01/2019 – 07/2024", title: "Integrations- und Deutschkurse (B1–C1)", place: "Volkshochschule" },
 ]
 
 const volunteering: ShortEntry[] = [
-  {
-    date: "10/2025 – heute",
-    title: "Condrobs e.V., Familienzentrum Ramersdorf",
-    place: "Freiwillige Unterstützung, München",
-    text: "Unterstützung einer persischen Eltern-Kind-Gruppe zur sozialen Integration.",
-  },
-  {
-    date: "02/2025",
-    title: "BayCode 2025, Bayern",
-    place: "Freiwillige Mitarbeit, München",
-    text: "Programmierkurse für Jugendliche zur Vermittlung digitaler Kompetenzen.",
-  },
+  { date: "10/2025 – 11/2026", title: "Condrobs e.V., Familienzentrum Ramersdorf", place: "Freiwillige Unterstützung" },
+  { date: "02/2025", title: "BayCode 2025, Bayern", place: "Freiwillige Mitarbeit" },
 ]
 
 const external = { target: "_blank", rel: "noopener noreferrer" }
@@ -203,27 +185,46 @@ function EntryCard({ entry }: { entry: Entry }) {
 function ShortList({ title, items }: { title: string; items: ShortEntry[] }) {
   return (
     <div>
-      <h2 className="section-heading mb-6">{title}</h2>
-      <div className="space-y-4">
+      <h3 className="text-xl font-bold text-ink">{title}</h3>
+      <ul className="mt-3 divide-y divide-slate-200">
         {items.map((item) => (
-          <article key={item.title} className="surface-card p-6">
-            <p className="entry-date">{item.date}</p>
-            <h3 className="mt-1 text-xl font-bold text-ink">{item.title}</h3>
-            <p className="text-slate-600">{item.place}</p>
-            {item.text && <p className="mt-2">{item.text}</p>}
-          </article>
+          <li key={item.title} className="flex flex-wrap justify-between gap-x-4 py-2">
+            <span>
+              <span className="font-bold text-ink">{item.title}</span>
+              <span className="text-slate-600"> · {item.place}</span>
+            </span>
+            <span className="entry-date">{item.date}</span>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   )
 }
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
+
+  // Menü schließen bei Klick außerhalb oder mit Escape
+  useEffect(() => {
+    if (!menuOpen) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false)
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false)
+    }
+    document.addEventListener("pointerdown", onPointerDown)
+    document.addEventListener("keydown", onKeyDown)
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown)
+      document.removeEventListener("keydown", onKeyDown)
+    }
+  }, [menuOpen])
 
   return (
     <div id="home" className="min-h-screen bg-page text-[17px] leading-relaxed text-slate-800">
-      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
+      <header ref={headerRef} className="sticky top-0 z-50 border-b border-slate-200 bg-white">
         <div className="page-container flex h-20 items-center justify-between">
           <a href="#home" className="flex items-center gap-2 text-lg font-bold text-ink focus-ring">
             <span className="h-2.5 w-2.5 rounded-full bg-brand" aria-hidden="true" />
@@ -262,7 +263,7 @@ export default function Home() {
             className="flex flex-col gap-1 border-t border-slate-200 px-5 py-4 lg:hidden"
           >
             {navItems.map((item) => (
-              <a key={item.href} href={item.href} className="py-2 text-ink" onClick={() => setMenuOpen(false)}>
+              <a key={item.href} href={item.href} className="rounded-lg px-3 py-2 text-ink transition-colors hover:bg-sky-hero hover:text-brand-dark focus-ring" onClick={() => setMenuOpen(false)}>
                 {item.label}
               </a>
             ))}
@@ -322,19 +323,16 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="scroll-mt-20 py-14 md:py-16">
+        <section id="about" className="scroll-mt-20 py-7 md:py-8">
           <div className="page-container">
-            <div className="grid gap-6 lg:grid-cols-3">
+            <div className="grid gap-4 lg:grid-cols-3">
               <div className="surface-card p-6 md:p-9 lg:col-span-2">
                 <h2 className="section-heading">Über mich</h2>
                 <p className="mt-4">
-                  Junior Full-Stack-Entwicklerin mit Fokus auf React, TypeScript und Next.js. Im Rahmen eines
-                  dreimonatigen Digitalschmiede-Fellowships entwickelte ich gemeinsam mit einem interdisziplinären Team
-                  Prototypen für zwei webbasierte Portale für das Bayerische Staatsministerium für Unterricht und Kultus (StMUK).
-                  Darüber hinaus bringe ich praktische Erfahrung aus einem Frontend-Praktikum mit React Flow und AWS
-                  Amplify UI sowie aus zwei live geschalteten Kundenprojekten mit. Ich verbinde UX-Verständnis mit der
-                  sauberen und responsiven Umsetzung von Figma-Designs und nutze Claude Code gezielt zur Entwicklung,
-                  Optimierung und Fehlersuche.
+                  Junior Full-Stack-Entwicklerin mit Fokus auf React, TypeScript und Next.js. Praktische Erfahrung
+                  bringe ich aus dem Digitalschmiede-Fellowship beim StMUK, einem Frontend-Praktikum und zwei live
+                  geschalteten Kundenprojekten mit. Dabei verbinde ich UX-Verständnis mit einer sauberen, responsiven
+                  Umsetzung von Figma-Designs.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-5">
                   <span className="mr-1 font-bold text-ink">Sprachen:</span>
@@ -346,9 +344,9 @@ export default function Home() {
 
               <div className="rounded-3xl bg-sky-card p-6 md:p-8">
                 <h2 className="section-heading">Schwerpunkte</h2>
-                <div className="mt-5 space-y-4">
+                <div className="mt-4 space-y-3">
                   {focusAreas.map((area) => (
-                    <div key={area.title} className="rounded-2xl bg-white p-5">
+                    <div key={area.title} className="rounded-2xl bg-white px-5 py-4">
                       <h3 className="text-xl font-bold text-ink">{area.title}</h3>
                       <p className="text-base text-slate-600">{area.text}</p>
                     </div>
@@ -357,7 +355,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {skills.map(({ icon: Icon, title, text }) => (
                 <div key={title} className="surface-card p-6">
                   <h3 className="flex items-center gap-2 text-lg font-bold text-ink">
@@ -371,10 +369,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="experience" className="scroll-mt-20 bg-sky-tint py-14 md:py-16">
+        <section id="experience" className="scroll-mt-20 bg-sky-tint py-7 md:py-8">
           <div className="page-container">
-            <h2 className="section-heading mb-6">Berufserfahrung</h2>
-            <div className="space-y-5">
+            <h2 className="section-heading mb-4">Berufserfahrung</h2>
+            <div className="space-y-4">
               {experience.map((entry) => (
                 <EntryCard key={entry.title} entry={entry} />
               ))}
@@ -382,16 +380,16 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="work" className="scroll-mt-20 py-14 md:py-16">
+        <section id="work" className="scroll-mt-20 py-7 md:py-8">
           <div className="page-container">
-            <h2 className="section-heading mb-6">Projekte</h2>
-            <div className="space-y-5">
+            <h2 className="section-heading mb-4">Projekte</h2>
+            <div className="space-y-4">
               {projects.map((project) => (
                 <article
                   key={project.title}
                   className="surface-card grid overflow-hidden md:grid-cols-[330px_minmax(0,1fr)]"
                 >
-                  <div className="relative h-60 md:h-full md:min-h-[270px]">
+                  <div className="relative aspect-[11/12] md:aspect-auto md:h-full md:min-h-[270px]">
                     <Image
                       src={project.image}
                       alt={project.alt}
@@ -438,22 +436,22 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="education" className="scroll-mt-20 pb-14 md:pb-16">
+        <section id="education" className="scroll-mt-20 bg-sky-tint py-7 md:py-8">
           <div className="page-container">
-            <h2 className="section-heading mb-6">Ausbildung</h2>
-            <div className="space-y-5">
+            <h2 className="section-heading mb-4">Ausbildung</h2>
+            <div className="space-y-4">
               {education.map((entry) => (
                 <EntryCard key={entry.title} entry={entry} />
               ))}
             </div>
-            <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-6">
+            <div className="surface-card mt-4 grid gap-8 p-6 md:grid-cols-2 md:gap-10 md:p-8">
               <ShortList title="Kurse" items={courses} />
               <ShortList title="Ehrenamt" items={volunteering} />
             </div>
           </div>
         </section>
 
-        <section id="contact" className="scroll-mt-24 pb-12">
+        <section id="contact" className="scroll-mt-24 pb-12 pt-7 md:pt-8">
           <div className="page-container">
             <div className="flex flex-col gap-6 rounded-3xl bg-sky-hero p-7 md:p-12 lg:flex-row lg:items-center lg:justify-between">
               <div>
