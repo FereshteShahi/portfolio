@@ -48,9 +48,10 @@ const experience: Entry[] = [
     title: "Software-Entwicklung",
     place: "Digitalschmiede Bayern (Vollzeit), München",
     points: [
-      "Entwicklung von Prototypen für zwei webbasierte Portale zur Digitalisierung administrativer Prozesse in Zusammenarbeit mit dem StMUK.",
-      "Full-Stack-Entwicklung von Oberflächen, Geschäftslogik und Datenbanken – inklusive Authentifizierung, Formularvalidierung und automatisierter PDF-Erstellung.",
-      "Iterative Entwicklung im interdisziplinären Team und Integration von Nutzerfeedback.",
+      "Zwei Portal-Prototypen (Machbarkeitsnachweis) für das Bayerische Staatsministerium für Unterricht und Kultus (StMUK) zur Digitalisierung papierbasierter Prozesse.",
+      "Full-Stack-Umsetzung: Benutzeroberfläche, Geschäftslogik und Datenmodell.",
+      "Implementierung zentraler Funktionen der Prototypen: Authentifizierung, Formularvalidierung, Sitzungsverwaltung und automatische PDF-Erstellung.",
+      "Iterative Entwicklung im Team mit Nutzerfeedback sowie technische Dokumentation.",
     ],
     tech: [
       "Next.js 16",
